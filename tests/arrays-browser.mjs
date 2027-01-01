@@ -1,4 +1,5 @@
-// The blocks in the VM and the renderer of TurboWarp Plus Editor, in headless Chromium.
+// The blocks in the VM and the renderer of TurboWarp Plus Editor, in a headless browser.
+// BROWSER=firefox or BROWSER=webkit (the engine of Safari) tests another one than Chromium.
 import assert from 'node:assert/strict';
 import console from 'node:console';
 import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
@@ -8,9 +9,10 @@ import process from 'node:process';
 import {after, before, describe, test} from 'node:test';
 import {fileURLToPath, URL} from 'node:url';
 import {build} from 'esbuild';
-import {chromium} from 'playwright';
+import * as playwright from 'playwright';
 import {serveEditorRuntime} from '@kubohiroya/turbowarp-plus-editor-test-runtime';
 
+const {BROWSER = 'chromium', CHROMIUM} = process.env;
 const root = new URL('../', import.meta.url);
 const sample = [...await readFile(new URL('samples/photo-negative.sb3', root))];
 let server, browser, dir;
@@ -45,7 +47,9 @@ before(async () => {
   dir = await mkdtemp(join(tmpdir(), 'arrays-blocks-'));
   await writeFile(join(dir, 'page.js'), made.outputFiles[0].text);
   server = await serveEditorRuntime({script: join(dir, 'page.js')});
-  browser = await chromium.launch({executablePath: process.env.CHROMIUM});
+  assert.ok(['chromium', 'firefox', 'webkit'].includes(BROWSER), `There is no browser ${BROWSER}.`);
+  browser = await playwright[BROWSER].launch(BROWSER === 'chromium' ? {executablePath: CHROMIUM} : {});
+  console.log(BROWSER, browser.version());
 });
 after(async () => {
   await browser?.close();

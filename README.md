@@ -39,7 +39,7 @@ There is one table of arrays for each VM, whatever the order in which extensions
 
 ## Requirements and safety
 
-The extension runs without the sandbox, so load it only from a place you trust: `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`. It is tested in Chromium only.
+The extension runs without the sandbox, so load it only from a place you trust: `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`. It is tested in Chromium, Firefox and WebKit, the engine of Safari, but not on phones or tablets.
 
 ## Block reference
 
@@ -331,7 +331,7 @@ Of the last array block that this script ran. Empty if it worked.
 
 ## Development
 
-Use Node.js 24 or later and pnpm. Run `pnpm install --frozen-lockfile`, `pnpm run build`, `pnpm run docs` and `pnpm run samples:build`, commit, and then run `pnpm run check` and `pnpm run test:browser`. The build writes `dist/turbowarp-arrays.js`.
+Use Node.js 24 or later and pnpm. Run `pnpm install --frozen-lockfile`, `pnpm run build`, `pnpm run docs` and `pnpm run samples:build`, commit, and then run `pnpm run check` and `pnpm run test:browser`. That test uses Chromium; set `BROWSER=firefox` or `BROWSER=webkit` for the others. The build writes `dist/turbowarp-arrays.js`.
 
 ## License
 

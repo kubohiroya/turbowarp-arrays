@@ -119,7 +119,7 @@ return JSON.stringify(ref);
 
 `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`
 
-確認しているのは Chromium だけです。
+Chromium、Firefox、WebKit（Safari のエンジン）でテストしています。スマートフォンやタブレットでは確認していません。
 
 ## 開発
 
@@ -133,6 +133,8 @@ pnpm run samples:build
 pnpm run check
 pnpm run test:browser
 ```
+
+`test:browser` は Chromium で動きます。ほかのブラウザーでは `BROWSER=firefox` か `BROWSER=webkit` を付けます。
 
 `check` は、生成物がコミット済みの内容と一致するかも調べます。
 
