@@ -1,0 +1,424 @@
+{
+  "formatVersion": 1,
+  "id": "kubohiroyaarrays",
+  "blocks": [
+    {
+      "opcode": "apply",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "OPERATION",
+          "type": "STRING",
+          "menu": "operations"
+        },
+        {
+          "id": "VALUE",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "at",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "COLUMN",
+          "type": "NUMBER"
+        },
+        {
+          "id": "ROW",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "convert",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "TYPE",
+          "type": "STRING",
+          "menu": "types"
+        }
+      ]
+    },
+    {
+      "opcode": "copy",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "copyRows",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "COUNT",
+          "type": "NUMBER"
+        },
+        {
+          "id": "FROM",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "costume",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "COSTUME",
+          "type": "STRING",
+          "menu": "costumes"
+        },
+        {
+          "id": "WIDTH",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "filled",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "COLUMNS",
+          "type": "NUMBER"
+        },
+        {
+          "id": "ROWS",
+          "type": "NUMBER"
+        },
+        {
+          "id": "TYPE",
+          "type": "STRING",
+          "menu": "types"
+        },
+        {
+          "id": "VALUE",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "fromJson",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "NUMBERS",
+          "type": "STRING"
+        },
+        {
+          "id": "TYPE",
+          "type": "STRING",
+          "menu": "types"
+        }
+      ]
+    },
+    {
+      "opcode": "fromList",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "LIST",
+          "type": "STRING",
+          "menu": "lists"
+        },
+        {
+          "id": "TYPE",
+          "type": "STRING",
+          "menu": "types"
+        }
+      ]
+    },
+    {
+      "opcode": "info",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "INFO",
+          "type": "STRING",
+          "menu": "infos"
+        }
+      ]
+    },
+    {
+      "opcode": "item",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "INDEX",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "lastError",
+      "blockType": "REPORTER",
+      "arguments": []
+    },
+    {
+      "opcode": "pixel",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "CHANNEL",
+          "type": "STRING",
+          "menu": "channels"
+        },
+        {
+          "id": "PICTURE",
+          "type": "STRING"
+        },
+        {
+          "id": "X",
+          "type": "NUMBER"
+        },
+        {
+          "id": "Y",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "range",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "COUNT",
+          "type": "NUMBER"
+        },
+        {
+          "id": "START",
+          "type": "NUMBER"
+        },
+        {
+          "id": "STEP",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "remove",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "reshape",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "COLUMNS",
+          "type": "NUMBER"
+        },
+        {
+          "id": "ROWS",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "same",
+      "blockType": "BOOLEAN",
+      "arguments": [
+        {
+          "id": "A",
+          "type": "STRING"
+        },
+        {
+          "id": "B",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "setAt",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "COLUMN",
+          "type": "NUMBER"
+        },
+        {
+          "id": "ROW",
+          "type": "NUMBER"
+        },
+        {
+          "id": "VALUE",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "setItem",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "INDEX",
+          "type": "NUMBER"
+        },
+        {
+          "id": "VALUE",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "show",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "PICTURE",
+          "type": "STRING"
+        },
+        {
+          "id": "TOP",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "summary",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "SUMMARY",
+          "type": "STRING",
+          "menu": "summaries"
+        }
+      ]
+    },
+    {
+      "opcode": "toJson",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "toList",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "LIST",
+          "type": "STRING",
+          "menu": "lists"
+        }
+      ]
+    },
+    {
+      "opcode": "wear",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "PICTURE",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "writeRows",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ARRAY",
+          "type": "STRING"
+        },
+        {
+          "id": "FROM",
+          "type": "NUMBER"
+        },
+        {
+          "id": "SOURCE",
+          "type": "STRING"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "channels",
+      "acceptReporters": false
+    },
+    {
+      "id": "costumes",
+      "acceptReporters": true
+    },
+    {
+      "id": "infos",
+      "acceptReporters": false
+    },
+    {
+      "id": "lists",
+      "acceptReporters": true
+    },
+    {
+      "id": "operations",
+      "acceptReporters": false
+    },
+    {
+      "id": "summaries",
+      "acceptReporters": false
+    },
+    {
+      "id": "types",
+      "acceptReporters": true
+    }
+  ]
+}

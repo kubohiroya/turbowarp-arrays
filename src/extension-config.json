@@ -1,0 +1,11 @@
+{
+  "id": "kubohiroyaarrays",
+  "slug": "turbowarp-arrays",
+  "name": "TurboWarp Arrays",
+  "description": "Typed arrays of numbers for blocks: make, calculate, turn costumes into pictures, and share them with other extensions.",
+  "author": "Hiroya Kubo",
+  "license": "MPL-2.0",
+  "unsandboxed": true,
+  "docsURI": "https://kubohiroya.github.io/turbowarp-arrays/",
+  "blockIconURI": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMwQjdBNzUiLz48ZyBmaWxsPSJ3aGl0ZSI+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIyMCIgeT0iOSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIzMSIgeT0iOSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiNGRkQxNjYiLz48cmVjdCB4PSI5IiB5PSIyMCIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjRkZEMTY2Ii8+PHJlY3QgeD0iMzEiIHk9IjIwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIvPjxyZWN0IHg9IjkiIHk9IjMxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI0ZGRDE2NiIvPjxyZWN0IHg9IjIwIiB5PSIzMSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIzMSIgeT0iMzEiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIyIi8+PC9nPjwvc3ZnPgo="
+}

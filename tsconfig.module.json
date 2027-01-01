@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib-module",
+    "declaration": true,
+    "types": [],
+    "noEmit": false
+  },
+  "include": [
+    "src/bundle-module.ts",
+    "src/port.ts"
+  ],
+  "exclude": [
+    "tests",
+    "scripts",
+    "node_modules"
+  ]
+}
