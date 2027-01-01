@@ -1,0 +1,735 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "var-picture": [
+          "picture",
+          ""
+        ],
+        "var-negative": [
+          "negative",
+          ""
+        ],
+        "var-mean before": [
+          "mean before",
+          ""
+        ],
+        "var-mean after": [
+          "mean after",
+          ""
+        ],
+        "var-sum of 1 to 100": [
+          "sum of 1 to 100",
+          ""
+        ],
+        "var-status": [
+          "status",
+          ""
+        ]
+      },
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "b1": {
+          "opcode": "event_whenflagclicked",
+          "next": "b2",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 40,
+          "y": 40
+        },
+        "b2": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "b1",
+          "inputs": {
+            "VALUE": [
+              3,
+              "b3",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "sum of 1 to 100",
+              "var-sum of 1 to 100"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b3": {
+          "opcode": "kubohiroyaarrays_summary",
+          "next": null,
+          "parent": "b2",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b4",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "SUMMARY": [
+              "sum",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b4": {
+          "opcode": "kubohiroyaarrays_range",
+          "next": null,
+          "parent": "b3",
+          "inputs": {
+            "START": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ],
+            "STEP": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ],
+            "COUNT": [
+              1,
+              [
+                10,
+                "100"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "backdrop",
+          "dataFormat": "svg",
+          "assetId": "",
+          "md5ext": "backdrop.svg",
+          "rotationCenterX": 240,
+          "rotationCenterY": 180
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "on",
+      "textToSpeechLanguage": null
+    },
+    {
+      "isStage": false,
+      "name": "Photo",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {},
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "photo",
+          "dataFormat": "svg",
+          "assetId": "",
+          "md5ext": "photo.svg",
+          "rotationCenterX": 100,
+          "rotationCenterY": 75
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 1,
+      "visible": true,
+      "x": -118,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "all around"
+    },
+    {
+      "isStage": false,
+      "name": "Negative",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "b1": {
+          "opcode": "event_whenflagclicked",
+          "next": "b2",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 40,
+          "y": 40
+        },
+        "b2": {
+          "opcode": "data_setvariableto",
+          "next": "b3",
+          "parent": "b1",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "status",
+              "var-status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b3": {
+          "opcode": "data_setvariableto",
+          "next": "b6",
+          "parent": "b2",
+          "inputs": {
+            "VALUE": [
+              3,
+              "b4",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "picture",
+              "var-picture"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b4": {
+          "opcode": "kubohiroyaarrays_costume",
+          "next": null,
+          "parent": "b3",
+          "inputs": {
+            "COSTUME": [
+              1,
+              "b5"
+            ],
+            "WIDTH": [
+              1,
+              [
+                10,
+                "200"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "b5": {
+          "opcode": "kubohiroyaarrays_menu_costumes",
+          "next": null,
+          "parent": "b4",
+          "inputs": {},
+          "fields": {
+            "costumes": [
+              "photo",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "b6": {
+          "opcode": "data_setvariableto",
+          "next": "b9",
+          "parent": "b3",
+          "inputs": {
+            "VALUE": [
+              3,
+              "b7",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "mean before",
+              "var-mean before"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b7": {
+          "opcode": "kubohiroyaarrays_summary",
+          "next": null,
+          "parent": "b6",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b8",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "SUMMARY": [
+              "mean",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b8": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b7",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "picture",
+              "var-picture"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b9": {
+          "opcode": "data_setvariableto",
+          "next": "b12",
+          "parent": "b6",
+          "inputs": {
+            "VALUE": [
+              3,
+              "b10",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "negative",
+              "var-negative"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b10": {
+          "opcode": "kubohiroyaarrays_copy",
+          "next": null,
+          "parent": "b9",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b11",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "b11": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b10",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "picture",
+              "var-picture"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b12": {
+          "opcode": "kubohiroyaarrays_apply",
+          "next": "b14",
+          "parent": "b9",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b13",
+              [
+                10,
+                ""
+              ]
+            ],
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATION": [
+              "multiply",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b13": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b12",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "negative",
+              "var-negative"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b14": {
+          "opcode": "kubohiroyaarrays_apply",
+          "next": "b16",
+          "parent": "b12",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b15",
+              [
+                10,
+                ""
+              ]
+            ],
+            "VALUE": [
+              1,
+              [
+                10,
+                "255"
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATION": [
+              "add",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b15": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b14",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "negative",
+              "var-negative"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b16": {
+          "opcode": "kubohiroyaarrays_apply",
+          "next": "b19",
+          "parent": "b14",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b17",
+              [
+                10,
+                ""
+              ]
+            ],
+            "VALUE": [
+              3,
+              "b18",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATION": [
+              "subtract",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b17": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b16",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "negative",
+              "var-negative"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b18": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b16",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "picture",
+              "var-picture"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b19": {
+          "opcode": "kubohiroyaarrays_wear",
+          "next": "b21",
+          "parent": "b16",
+          "inputs": {
+            "PICTURE": [
+              3,
+              "b20",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "b20": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b19",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "negative",
+              "var-negative"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b21": {
+          "opcode": "data_setvariableto",
+          "next": "b24",
+          "parent": "b19",
+          "inputs": {
+            "VALUE": [
+              3,
+              "b22",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "mean after",
+              "var-mean after"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b22": {
+          "opcode": "kubohiroyaarrays_summary",
+          "next": null,
+          "parent": "b21",
+          "inputs": {
+            "ARRAY": [
+              3,
+              "b23",
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "SUMMARY": [
+              "mean",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b23": {
+          "opcode": "data_variable",
+          "next": null,
+          "parent": "b22",
+          "inputs": {},
+          "fields": {
+            "VARIABLE": [
+              "negative",
+              "var-negative"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "b24": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "b21",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "done"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "status",
+              "var-status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "name": "photo",
+          "dataFormat": "svg",
+          "assetId": "",
+          "md5ext": "photo.svg",
+          "rotationCenterX": 100,
+          "rotationCenterY": 75
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 2,
+      "visible": true,
+      "x": 118,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "all around"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "var-mean before",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "mean before"
+      },
+      "spriteName": null,
+      "value": "",
+      "width": 0,
+      "height": 0,
+      "x": 16,
+      "y": 10,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    },
+    {
+      "id": "var-mean after",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "mean after"
+      },
+      "spriteName": null,
+      "value": "",
+      "width": 0,
+      "height": 0,
+      "x": 16,
+      "y": 38,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    },
+    {
+      "id": "var-sum of 1 to 100",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "sum of 1 to 100"
+      },
+      "spriteName": null,
+      "value": "",
+      "width": 0,
+      "height": 0,
+      "x": 16,
+      "y": 66,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    }
+  ],
+  "extensions": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0",
+    "agent": ""
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurboWarp Arrays（配列データ）</title>
+<style>:root{color-scheme:light dark;font:100%/1.7 system-ui,sans-serif}body{margin:0}main{max-width:52rem;margin:1.5rem auto;padding:0 1rem;overflow-wrap:anywhere}dt{margin-top:1rem;scroll-margin-top:6rem}dd{margin:.2rem 0 0 1rem}</style>
+<link rel="alternate" hreflang="en" href="../">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js"></script>
+</head>
+<body>
+<main>
+<h1>TurboWarp Arrays（配列データ）</h1>
+<p>大量の数をまとめて扱う拡張です。コスチュームを画像として読み込み、計算し、結果をスプライトの見た目にできます。</p>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-arrays%2Fsamples%2Fphoto-negative.sb3">サンプルを TurboWarp Plus Editor で開く</a> · <a href="../samples/photo-negative.sb3">SB3をダウンロード</a> · <a href="../" lang="en">English</a> · <a href="https://github.com/kubohiroya/turbowarp-arrays/blob/main/README.ja.md">くわしい説明</a></p>
+<p>変数に入るのは、配列を指す目印です。番号は0から数えます。停止ボタンと緑の旗で、配列はすべて消えます。</p>
+<h2>ブロック</h2>
+<h3>作る</h3><dl>
+<dt id="fromJson"><code>[NUMBERS] から [TYPE] の配列データを作る</code></dt><dd>JSON の一覧から作る。<code>[[1,2],[3,4]]</code> なら2行2列。数でない値があればエラー</dd>
+<dt id="filled"><code>[ROWS] 行 [COLUMNS] 列の [TYPE] の配列データを [VALUE] で埋めて作る</code></dt><dd>すべて同じ数の配列を作る</dd>
+<dt id="range"><code>[START] から [STEP] ずつ [COUNT] 個の配列データを作る</code></dt><dd>等間隔の数を並べる。型は <code>f64</code></dd>
+<dt id="fromList"><code>リスト [LIST] から [TYPE] の配列データを作る</code></dt><dd>数でない項目があれば、その番号を示してエラー</dd>
+<dt id="copy"><code>配列データ [ARRAY] を写す</code></dt><dd>同じ数の新しい配列を作る。別の変数に入れるだけでは写されない</dd>
+<dt id="copyRows"><code>配列データ [ARRAY] の [FROM] 行目（0から）から [COUNT] 行を写す</code></dt><dd>1次元の配列では、数1つを1行と数える</dd>
+<dt id="convert"><code>配列データ [ARRAY] を [TYPE] に変えて写す</code></dt><dd>整数の型は小数を切り捨て、範囲を超えると一周する。<code>color</code> は四捨五入し、0〜255に収める</dd></dl>
+<h3>読み書き</h3><dl>
+<dt id="item"><code>配列データ [ARRAY] の [INDEX] 番（0から）</code></dt><dd>全部の行を通して数える。なければ空になり、エラーに理由が入る</dd>
+<dt id="at"><code>配列データ [ARRAY] の [ROW] 行 [COLUMN] 列（0から）</code></dt><dd>行と列のある配列で使う</dd>
+<dt id="setItem"><code>配列データ [ARRAY] の [INDEX] 番（0から）を [VALUE] にする</code></dt><dd>配列そのものが変わる。同じ配列を入れたほかの変数からも変わって見える</dd>
+<dt id="setAt"><code>配列データ [ARRAY] の [ROW] 行 [COLUMN] 列（0から）を [VALUE] にする</code></dt><dd>行と列のある配列で使う</dd>
+<dt id="info"><code>配列データ [ARRAY] の [INFO]</code></dt><dd>状態は ready（使える）、lent（貸し出し中）、moved（渡しきった）、lost（失われた）。貸し出し中も使える</dd>
+<dt id="reshape"><code>配列データ [ARRAY] を [ROWS] 行 [COLUMNS] 列として扱う</code></dt><dd>数は動かさない。場所ごとに4つの数があるなら、その高さと幅の画像になる</dd>
+<dt id="remove"><code>配列データ [ARRAY] を消す</code></dt><dd>メモリを空ける。全部の配列を合わせて256 MiBまで</dd></dl>
+<h3>まとめて計算</h3><dl>
+<dt id="apply"><code>配列データ [ARRAY] の全部に [OPERATION] [VALUE]</code></dt><dd>配列そのものが変わる。値は数か、同じ形の配列。画像の不透明度は変えない</dd>
+<dt id="writeRows"><code>配列データ [SOURCE] を [ARRAY] の [FROM] 行目（0から）から書き込む</code></dt><dd>分けて届いた結果をまとめる</dd>
+<dt id="summary"><code>配列データ [ARRAY] の [SUMMARY]</code></dt><dd>番号は0から。同じ数が複数あれば最初のもの。画像の不透明度は含めない</dd>
+<dt id="same"><code>配列データ [A] と [B] は同じ？</code></dt><dd>型、形、すべての数を比べる</dd></dl>
+<h3>書き出す</h3><dl>
+<dt id="toList"><code>配列データ [ARRAY] をリスト [LIST] に入れる</code></dt><dd>リストの中身を入れ替える。20万個まで</dd>
+<dt id="toJson"><code>配列データ [ARRAY] の JSON</code></dt><dd>行ごとの一覧になる。10万個まで</dd></dl>
+<h3>画像</h3><dl>
+<dt id="costume"><code>コスチューム [COSTUME] を幅 [WIDTH] の画像にする</code></dt><dd>読み終わるまで待つ。高さは自動で決まる。1画素は赤、緑、青、不透明度の4つの数</dd>
+<dt id="pixel"><code>画像 [PICTURE] の x [X] y [Y]（0から）の [CHANNEL]</code></dt><dd>左上から数える。0〜255</dd>
+<dt id="wear"><code>画像 [PICTURE] を見た目にする</code></dt><dd>このスプライトやクローンだけが変わる。コスチュームを選ぶか停止すると元に戻る。保存はされない</dd>
+<dt id="show"><code>画像 [PICTURE] を背景の上に 上から [TOP] 行目に表示</code></dt><dd>ステージの幅いっぱいに表示する。画像を分けて表示できる。一番上が0行目</dd></dl>
+<h3>エラー</h3><dl>
+<dt id="lastError"><code>配列データの最後のエラー</code></dt><dd>このスクリプトが最後に実行した配列ブロックのエラー。成功なら空</dd></dl>
+</main>
+</body>
+</html>

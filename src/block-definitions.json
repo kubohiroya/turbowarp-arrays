@@ -1,0 +1,627 @@
+{
+  "extensionName": "TurboWarp Arrays",
+  "blocks": [
+    {
+      "opcode": "fromJson",
+      "blockType": "REPORTER",
+      "text": "array of [NUMBERS] as [TYPE]",
+      "ja": "[NUMBERS] から [TYPE] の配列データを作る",
+      "description": "Makes an array from a JSON list. [[1,2],[3,4]] gives two rows and two columns. Every value must be a number.",
+      "arguments": {
+        "NUMBERS": {
+          "type": "STRING",
+          "defaultValue": "[1,2,3]"
+        },
+        "TYPE": {
+          "type": "STRING",
+          "defaultValue": "f64",
+          "menu": "types"
+        }
+      }
+    },
+    {
+      "opcode": "filled",
+      "blockType": "REPORTER",
+      "text": "array of [ROWS] rows and [COLUMNS] columns as [TYPE] filled with [VALUE]",
+      "ja": "[ROWS] 行 [COLUMNS] 列の [TYPE] の配列データを [VALUE] で埋めて作る",
+      "description": "Makes an array in which all numbers are the same.",
+      "arguments": {
+        "ROWS": {
+          "type": "NUMBER",
+          "defaultValue": 10
+        },
+        "COLUMNS": {
+          "type": "NUMBER",
+          "defaultValue": 10
+        },
+        "TYPE": {
+          "type": "STRING",
+          "defaultValue": "f64",
+          "menu": "types"
+        },
+        "VALUE": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        }
+      }
+    },
+    {
+      "opcode": "range",
+      "blockType": "REPORTER",
+      "text": "array of [COUNT] numbers from [START] in steps of [STEP]",
+      "ja": "[START] から [STEP] ずつ [COUNT] 個の配列データを作る",
+      "description": "Makes an array of the type f64.",
+      "arguments": {
+        "START": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "STEP": {
+          "type": "NUMBER",
+          "defaultValue": 1
+        },
+        "COUNT": {
+          "type": "NUMBER",
+          "defaultValue": 100
+        }
+      }
+    },
+    {
+      "opcode": "fromList",
+      "blockType": "REPORTER",
+      "text": "array of list [LIST] as [TYPE]",
+      "ja": "リスト [LIST] から [TYPE] の配列データを作る",
+      "description": "Every item of the list must be a number. The error names the first that is not.",
+      "arguments": {
+        "LIST": {
+          "type": "STRING",
+          "defaultValue": "",
+          "menu": "lists"
+        },
+        "TYPE": {
+          "type": "STRING",
+          "defaultValue": "f64",
+          "menu": "types"
+        }
+      }
+    },
+    {
+      "opcode": "copy",
+      "blockType": "REPORTER",
+      "text": "copy of array [ARRAY]",
+      "ja": "配列データ [ARRAY] を写す",
+      "description": "A new array with the same numbers. Putting an array into another variable does not copy it.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        }
+      }
+    },
+    {
+      "opcode": "copyRows",
+      "blockType": "REPORTER",
+      "text": "copy of [COUNT] rows from row [FROM] (from 0) of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の [FROM] 行目（0から）から [COUNT] 行を写す",
+      "description": "In an array of one dimension each number is a row.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "FROM": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "COUNT": {
+          "type": "NUMBER",
+          "defaultValue": 10
+        }
+      }
+    },
+    {
+      "opcode": "convert",
+      "blockType": "REPORTER",
+      "text": "copy of array [ARRAY] as [TYPE]",
+      "ja": "配列データ [ARRAY] を [TYPE] に変えて写す",
+      "description": "Whole-number types drop the fraction and wrap around. The type color rounds and stops at 0 and 255.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "TYPE": {
+          "type": "STRING",
+          "defaultValue": "i32",
+          "menu": "types"
+        }
+      }
+    },
+    {
+      "opcode": "item",
+      "blockType": "REPORTER",
+      "text": "number [INDEX] (from 0) of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の [INDEX] 番（0から）",
+      "description": "Counts through all rows. Empty if there is no such number; the error says why.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "INDEX": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        }
+      }
+    },
+    {
+      "opcode": "at",
+      "blockType": "REPORTER",
+      "text": "row [ROW] column [COLUMN] (from 0) of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の [ROW] 行 [COLUMN] 列（0から）",
+      "description": "For arrays with rows and columns.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "ROW": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "COLUMN": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        }
+      }
+    },
+    {
+      "opcode": "setItem",
+      "blockType": "COMMAND",
+      "text": "set number [INDEX] (from 0) of array [ARRAY] to [VALUE]",
+      "ja": "配列データ [ARRAY] の [INDEX] 番（0から）を [VALUE] にする",
+      "description": "Changes the array itself, so every variable with this array sees it.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "INDEX": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "VALUE": {
+          "type": "NUMBER",
+          "defaultValue": 1
+        }
+      }
+    },
+    {
+      "opcode": "setAt",
+      "blockType": "COMMAND",
+      "text": "set row [ROW] column [COLUMN] (from 0) of array [ARRAY] to [VALUE]",
+      "ja": "配列データ [ARRAY] の [ROW] 行 [COLUMN] 列（0から）を [VALUE] にする",
+      "description": "For arrays with rows and columns.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "ROW": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "COLUMN": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "VALUE": {
+          "type": "NUMBER",
+          "defaultValue": 1
+        }
+      }
+    },
+    {
+      "opcode": "info",
+      "blockType": "REPORTER",
+      "text": "[INFO] of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の [INFO]",
+      "description": "The state is ready, lent, moved or lost. Also works while the array is lent to a task.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "INFO": {
+          "type": "STRING",
+          "defaultValue": "length",
+          "menu": "infos"
+        }
+      }
+    },
+    {
+      "opcode": "reshape",
+      "blockType": "COMMAND",
+      "text": "treat array [ARRAY] as [ROWS] rows and [COLUMNS] columns",
+      "ja": "配列データ [ARRAY] を [ROWS] 行 [COLUMNS] 列として扱う",
+      "description": "No number moves. With four numbers for each place it becomes a picture of this height and width.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "ROWS": {
+          "type": "NUMBER",
+          "defaultValue": 10
+        },
+        "COLUMNS": {
+          "type": "NUMBER",
+          "defaultValue": 10
+        }
+      }
+    },
+    {
+      "opcode": "remove",
+      "blockType": "COMMAND",
+      "text": "delete array [ARRAY]",
+      "ja": "配列データ [ARRAY] を消す",
+      "description": "Frees the memory. All arrays together can take 256 MiB.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        }
+      }
+    },
+    {
+      "opcode": "apply",
+      "blockType": "COMMAND",
+      "text": "[OPERATION] [VALUE] to all of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の全部に [OPERATION] [VALUE]",
+      "description": "Changes the array itself. The value is a number or an array of the same shape. The opacity of a picture stays.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "OPERATION": {
+          "type": "STRING",
+          "defaultValue": "add",
+          "menu": "operations"
+        },
+        "VALUE": {
+          "type": "STRING",
+          "defaultValue": "1"
+        }
+      }
+    },
+    {
+      "opcode": "writeRows",
+      "blockType": "COMMAND",
+      "text": "write array [SOURCE] into array [ARRAY] from row [FROM] (from 0)",
+      "ja": "配列データ [SOURCE] を [ARRAY] の [FROM] 行目（0から）から書き込む",
+      "description": "Puts parts together that have arrived one by one.",
+      "arguments": {
+        "SOURCE": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "FROM": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        }
+      }
+    },
+    {
+      "opcode": "summary",
+      "blockType": "REPORTER",
+      "text": "[SUMMARY] of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の [SUMMARY]",
+      "description": "Places count from 0. The first of several equal numbers counts. The opacity of a picture is left out.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "SUMMARY": {
+          "type": "STRING",
+          "defaultValue": "sum",
+          "menu": "summaries"
+        }
+      }
+    },
+    {
+      "opcode": "same",
+      "blockType": "BOOLEAN",
+      "text": "arrays [A] and [B] are the same?",
+      "ja": "配列データ [A] と [B] は同じ？",
+      "description": "Compares the type, the shape and all numbers.",
+      "arguments": {
+        "A": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "B": {
+          "type": "STRING",
+          "defaultValue": ""
+        }
+      }
+    },
+    {
+      "opcode": "toList",
+      "blockType": "COMMAND",
+      "text": "put array [ARRAY] into list [LIST]",
+      "ja": "配列データ [ARRAY] をリスト [LIST] に入れる",
+      "description": "Replaces the items of the list. Lists can have 200,000 items.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "LIST": {
+          "type": "STRING",
+          "defaultValue": "",
+          "menu": "lists"
+        }
+      }
+    },
+    {
+      "opcode": "toJson",
+      "blockType": "REPORTER",
+      "text": "JSON of array [ARRAY]",
+      "ja": "配列データ [ARRAY] の JSON",
+      "description": "A list for each row. Up to 100,000 numbers.",
+      "arguments": {
+        "ARRAY": {
+          "type": "STRING",
+          "defaultValue": ""
+        }
+      }
+    },
+    {
+      "opcode": "costume",
+      "blockType": "REPORTER",
+      "text": "costume [COSTUME] as picture with width [WIDTH]",
+      "ja": "コスチューム [COSTUME] を幅 [WIDTH] の画像にする",
+      "description": "Waits until the picture is read. The height follows. Each pixel has red, green, blue and opacity.",
+      "arguments": {
+        "COSTUME": {
+          "type": "STRING",
+          "defaultValue": "",
+          "menu": "costumes"
+        },
+        "WIDTH": {
+          "type": "NUMBER",
+          "defaultValue": 320
+        }
+      }
+    },
+    {
+      "opcode": "pixel",
+      "blockType": "REPORTER",
+      "text": "[CHANNEL] of picture [PICTURE] at x [X] y [Y] (from 0)",
+      "ja": "画像 [PICTURE] の x [X] y [Y]（0から）の [CHANNEL]",
+      "description": "Counts from the top left. Gives 0 to 255.",
+      "arguments": {
+        "PICTURE": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "X": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "Y": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        },
+        "CHANNEL": {
+          "type": "STRING",
+          "defaultValue": "red",
+          "menu": "channels"
+        }
+      }
+    },
+    {
+      "opcode": "wear",
+      "blockType": "COMMAND",
+      "text": "look like picture [PICTURE]",
+      "ja": "画像 [PICTURE] を見た目にする",
+      "description": "Only for this sprite or clone. Choosing a costume or stopping brings the costume back. Nothing is saved.",
+      "arguments": {
+        "PICTURE": {
+          "type": "STRING",
+          "defaultValue": ""
+        }
+      }
+    },
+    {
+      "opcode": "show",
+      "blockType": "COMMAND",
+      "text": "show picture [PICTURE] behind sprites from row [TOP]",
+      "ja": "画像 [PICTURE] を背景の上に 上から [TOP] 行目に表示",
+      "description": "As wide as the stage. Parts of a picture can be shown one by one. Row 0 is the top.",
+      "arguments": {
+        "PICTURE": {
+          "type": "STRING",
+          "defaultValue": ""
+        },
+        "TOP": {
+          "type": "NUMBER",
+          "defaultValue": 0
+        }
+      }
+    },
+    {
+      "opcode": "lastError",
+      "blockType": "REPORTER",
+      "text": "last array error",
+      "ja": "配列データの最後のエラー",
+      "description": "Of the last array block that this script ran. Empty if it worked.",
+      "arguments": {}
+    }
+  ],
+  "menus": {
+    "types": {
+      "acceptReporters": true,
+      "items": [
+        {
+          "text": "f64 number",
+          "value": "f64"
+        },
+        {
+          "text": "f32",
+          "value": "f32"
+        },
+        {
+          "text": "i32 whole number",
+          "value": "i32"
+        },
+        {
+          "text": "u32",
+          "value": "u32"
+        },
+        {
+          "text": "i16",
+          "value": "i16"
+        },
+        {
+          "text": "u16",
+          "value": "u16"
+        },
+        {
+          "text": "i8",
+          "value": "i8"
+        },
+        {
+          "text": "u8",
+          "value": "u8"
+        },
+        {
+          "text": "color 0–255",
+          "value": "color"
+        }
+      ]
+    },
+    "infos": {
+      "acceptReporters": false,
+      "items": [
+        {
+          "text": "length",
+          "value": "length"
+        },
+        {
+          "text": "rows",
+          "value": "rows"
+        },
+        {
+          "text": "columns",
+          "value": "columns"
+        },
+        {
+          "text": "type",
+          "value": "type"
+        },
+        {
+          "text": "state",
+          "value": "state"
+        },
+        {
+          "text": "bytes",
+          "value": "bytes"
+        }
+      ]
+    },
+    "operations": {
+      "acceptReporters": false,
+      "items": [
+        {
+          "text": "add",
+          "value": "add"
+        },
+        {
+          "text": "subtract",
+          "value": "subtract"
+        },
+        {
+          "text": "multiply by",
+          "value": "multiply"
+        },
+        {
+          "text": "divide by",
+          "value": "divide"
+        },
+        {
+          "text": "apply the smaller of it and",
+          "value": "min"
+        },
+        {
+          "text": "apply the larger of it and",
+          "value": "max"
+        }
+      ]
+    },
+    "summaries": {
+      "acceptReporters": false,
+      "items": [
+        {
+          "text": "sum",
+          "value": "sum"
+        },
+        {
+          "text": "mean",
+          "value": "mean"
+        },
+        {
+          "text": "largest number",
+          "value": "max"
+        },
+        {
+          "text": "smallest number",
+          "value": "min"
+        },
+        {
+          "text": "place of the largest",
+          "value": "maxAt"
+        },
+        {
+          "text": "place of the smallest",
+          "value": "minAt"
+        }
+      ]
+    },
+    "channels": {
+      "acceptReporters": false,
+      "items": [
+        {
+          "text": "red",
+          "value": "red"
+        },
+        {
+          "text": "green",
+          "value": "green"
+        },
+        {
+          "text": "blue",
+          "value": "blue"
+        },
+        {
+          "text": "opacity",
+          "value": "opacity"
+        }
+      ]
+    },
+    "lists": {
+      "acceptReporters": true,
+      "items": "listMenu"
+    },
+    "costumes": {
+      "acceptReporters": true,
+      "items": "costumeMenu"
+    }
+  }
+}

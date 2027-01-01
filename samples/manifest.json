@@ -1,0 +1,18 @@
+{
+  "baseURL": "https://kubohiroya.github.io/turbowarp-arrays/",
+  "extension": {
+    "id": "kubohiroyaarrays",
+    "bundle": "dist/turbowarp-arrays.js",
+    "unsandboxed": true
+  },
+  "samples": [
+    {
+      "name": "photo-negative",
+      "title": "Turn a costume into its negative",
+      "expected": {
+        "average before": "known",
+        "average after": "255 minus it"
+      }
+    }
+  ]
+}

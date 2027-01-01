@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurboWarp Arrays</title>
+<style>:root{color-scheme:light dark;font:100%/1.7 system-ui,sans-serif}body{margin:0}main{max-width:52rem;margin:1.5rem auto;padding:0 1rem;overflow-wrap:anywhere}dt{margin-top:1rem;scroll-margin-top:6rem}dd{margin:.2rem 0 0 1rem}</style>
+<link rel="alternate" hreflang="ja" href="ja/">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.4.0/dist/auto.js"></script>
+</head>
+<body>
+<main>
+<h1>TurboWarp Arrays</h1>
+<p>Blocks for large arrays of numbers. Read a costume as a picture, calculate with all of its numbers at once, and let a sprite look like the result.</p>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-arrays%2Fsamples%2Fphoto-negative.sb3">Open the sample in TurboWarp Plus Editor</a> · <a href="samples/photo-negative.sb3">Download the SB3</a> · <a href="ja/" lang="ja">日本語</a> · <a href="https://github.com/kubohiroya/turbowarp-arrays">GitHub</a></p>
+<p>A variable holds a reference to an array. Places count from 0. The stop button and the green flag delete all arrays.</p>
+<h2>Blocks</h2>
+<h3>Making arrays</h3><dl>
+<dt id="fromJson"><code>array of [NUMBERS] as [TYPE]</code></dt><dd>Makes an array from a JSON list. [[1,2],[3,4]] gives two rows and two columns. Every value must be a number.</dd>
+<dt id="filled"><code>array of [ROWS] rows and [COLUMNS] columns as [TYPE] filled with [VALUE]</code></dt><dd>Makes an array in which all numbers are the same.</dd>
+<dt id="range"><code>array of [COUNT] numbers from [START] in steps of [STEP]</code></dt><dd>Makes an array of the type f64.</dd>
+<dt id="fromList"><code>array of list [LIST] as [TYPE]</code></dt><dd>Every item of the list must be a number. The error names the first that is not.</dd>
+<dt id="copy"><code>copy of array [ARRAY]</code></dt><dd>A new array with the same numbers. Putting an array into another variable does not copy it.</dd>
+<dt id="copyRows"><code>copy of [COUNT] rows from row [FROM] (from 0) of array [ARRAY]</code></dt><dd>In an array of one dimension each number is a row.</dd>
+<dt id="convert"><code>copy of array [ARRAY] as [TYPE]</code></dt><dd>Whole-number types drop the fraction and wrap around. The type color rounds and stops at 0 and 255.</dd></dl>
+<h3>Single numbers</h3><dl>
+<dt id="item"><code>number [INDEX] (from 0) of array [ARRAY]</code></dt><dd>Counts through all rows. Empty if there is no such number; the error says why.</dd>
+<dt id="at"><code>row [ROW] column [COLUMN] (from 0) of array [ARRAY]</code></dt><dd>For arrays with rows and columns.</dd>
+<dt id="setItem"><code>set number [INDEX] (from 0) of array [ARRAY] to [VALUE]</code></dt><dd>Changes the array itself, so every variable with this array sees it.</dd>
+<dt id="setAt"><code>set row [ROW] column [COLUMN] (from 0) of array [ARRAY] to [VALUE]</code></dt><dd>For arrays with rows and columns.</dd>
+<dt id="info"><code>[INFO] of array [ARRAY]</code></dt><dd>The state is ready, lent, moved or lost. Also works while the array is lent to a task.</dd>
+<dt id="reshape"><code>treat array [ARRAY] as [ROWS] rows and [COLUMNS] columns</code></dt><dd>No number moves. With four numbers for each place it becomes a picture of this height and width.</dd>
+<dt id="remove"><code>delete array [ARRAY]</code></dt><dd>Frees the memory. All arrays together can take 256 MiB.</dd></dl>
+<h3>All numbers</h3><dl>
+<dt id="apply"><code>[OPERATION] [VALUE] to all of array [ARRAY]</code></dt><dd>Changes the array itself. The value is a number or an array of the same shape. The opacity of a picture stays.</dd>
+<dt id="writeRows"><code>write array [SOURCE] into array [ARRAY] from row [FROM] (from 0)</code></dt><dd>Puts parts together that have arrived one by one.</dd>
+<dt id="summary"><code>[SUMMARY] of array [ARRAY]</code></dt><dd>Places count from 0. The first of several equal numbers counts. The opacity of a picture is left out.</dd>
+<dt id="same"><code>arrays [A] and [B] are the same?</code></dt><dd>Compares the type, the shape and all numbers.</dd></dl>
+<h3>Lists and text</h3><dl>
+<dt id="toList"><code>put array [ARRAY] into list [LIST]</code></dt><dd>Replaces the items of the list. Lists can have 200,000 items.</dd>
+<dt id="toJson"><code>JSON of array [ARRAY]</code></dt><dd>A list for each row. Up to 100,000 numbers.</dd></dl>
+<h3>Pictures</h3><dl>
+<dt id="costume"><code>costume [COSTUME] as picture with width [WIDTH]</code></dt><dd>Waits until the picture is read. The height follows. Each pixel has red, green, blue and opacity.</dd>
+<dt id="pixel"><code>[CHANNEL] of picture [PICTURE] at x [X] y [Y] (from 0)</code></dt><dd>Counts from the top left. Gives 0 to 255.</dd>
+<dt id="wear"><code>look like picture [PICTURE]</code></dt><dd>Only for this sprite or clone. Choosing a costume or stopping brings the costume back. Nothing is saved.</dd>
+<dt id="show"><code>show picture [PICTURE] behind sprites from row [TOP]</code></dt><dd>As wide as the stage. Parts of a picture can be shown one by one. Row 0 is the top.</dd></dl>
+<h3>Errors</h3><dl>
+<dt id="lastError"><code>last array error</code></dt><dd>Of the last array block that this script ran. Empty if it worked.</dd></dl>
+</main>
+</body>
+</html>
