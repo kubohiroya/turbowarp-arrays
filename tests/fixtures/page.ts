@@ -27,6 +27,7 @@ declare const EditorRuntime: any;
     },
     flag: () => { vm.greenFlag(); },
     stop: () => { vm.stopAll(); },
+    resize: (width: number, height: number) => { vm.setStageSize(width, height); },
     variable: (name: string) => (Object.values(runtime.getTargetForStage().variables) as any[]).find((found) => found.name === name)?.value,
     compiled: () => runtime.threads.map((found: any) => found.isCompiled),
     /** Runs a block as a script of the sprite would, and fails if the block does. */
@@ -68,7 +69,8 @@ declare const EditorRuntime: any;
       const canvas = Object.assign(document.createElement('canvas'), {width: image.width, height: image.height});
       const context = canvas.getContext('2d')!;
       context.drawImage(image, 0, 0);
-      return points.map(([x, y]) => [...context.getImageData(Math.floor((x + 240.5) * image.width / 480), Math.floor((180.5 - y) * image.height / 360), 1, 1).data.slice(0, 3)]);
+      const {stageWidth, stageHeight} = runtime;
+      return points.map(([x, y]) => [...context.getImageData(Math.floor((x + stageWidth / 2 + 0.5) * image.width / stageWidth), Math.floor((stageHeight / 2 + 0.5 - y) * image.height / stageHeight), 1, 1).data.slice(0, 3)]);
     },
     /** In milliseconds, for a million numbers. */
     async speed() {

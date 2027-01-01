@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-arrays",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed arrays of numbers for blocks: make, calculate, turn costumes into pictures, and share them with other extensions.",
   "author": {
     "name": "Hiroya Kubo",

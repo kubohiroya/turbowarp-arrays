@@ -39,7 +39,7 @@ There is one table of arrays for each VM, whatever the order in which extensions
 
 ## Requirements and safety
 
-The extension runs without the sandbox, so load it only from a place you trust: `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.0/dist/turbowarp-arrays.js`. It is tested in Chromium only.
+The extension runs without the sandbox, so load it only from a place you trust: `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`. It is tested in Chromium only.
 
 ## Block reference
 
@@ -309,7 +309,7 @@ Only for this sprite or clone. Choosing a costume or stopping brings the costume
 
 ### `show picture [PICTURE] behind sprites from row [TOP]`
 
-As wide as the stage. Parts of a picture can be shown one by one. Row 0 is the top.
+As wide as the stage, also when its size changes. Parts of a picture can be shown one by one. Row 0 is the top.
 
 | Property | Value |
 |---|---|

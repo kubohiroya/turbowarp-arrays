@@ -444,7 +444,7 @@
             "blockType": "COMMAND",
             "text": "show picture [PICTURE] behind sprites from row [TOP]",
             "ja": "画像 [PICTURE] を背景の上に 上から [TOP] 行目に表示",
-            "description": "As wide as the stage. Parts of a picture can be shown one by one. Row 0 is the top.",
+            "description": "As wide as the stage, also when its size changes. Parts of a picture can be shown one by one. Row 0 is the top.",
             "arguments": {
                 "PICTURE": {
                     "type": "STRING",

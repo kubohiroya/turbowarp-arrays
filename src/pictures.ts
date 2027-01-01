@@ -26,6 +26,7 @@ export class Pictures {
   public constructor(private readonly runtime: Runtime) {
     for (const event of ['PROJECT_STOP_ALL', 'RUNTIME_DISPOSED']) runtime.on?.(event, () => this.clear());
     runtime.on?.('targetWasRemoved', (target) => { if (target) this.undress(target as Target); });
+    runtime.on?.('STAGE_SIZE_CHANGED', () => this.fit());
   }
 
   /** The costume in the given width. Its height follows. */
@@ -68,30 +69,50 @@ export class Pictures {
     this.runtime.requestRedraw?.();
   }
 
-  /** As wide as the stage. The rows of a picture can arrive in parts. Rows below the stage are left out. */
+  /** As wide as the stage. The rows of a picture can arrive in parts. Rows below the stage are kept, as it can become higher. */
   public show(picture: Plain, top: number): void {
     const image = toImage(picture);
     const renderer = this.needRenderer();
-    const {stageWidth = 480, stageHeight = 360} = this.runtime;
     const {width} = image;
-    const height = Math.ceil(width * stageHeight / stageWidth);
-    if (this.behind?.canvas.width !== width || this.behind.canvas.height !== height) this.clearBehind();
-    const canvas = this.behind?.canvas ?? Object.assign(document.createElement('canvas'), {width, height});
-    canvas.getContext('2d', {willReadFrequently: true})!.putImageData(image, 0, top);
-    if (this.behind) renderer.updateBitmapSkin(this.behind.skin, canvas, 1);
+    if (this.behind?.canvas.width !== width) this.clearBehind();
+    const old = this.behind?.canvas;
+    const needed = Math.min(MAX_SIDE, Math.max(top + image.height, Math.ceil(this.rows(width))));
+    // Twice as high at least, so that many small parts do not copy the picture each time.
+    const canvas = old && old.height >= needed ? old
+      : Object.assign(document.createElement('canvas'), {width, height: Math.min(MAX_SIDE, Math.max(needed, 2 * (old?.height ?? 0)))});
+    const context = canvas.getContext('2d', {willReadFrequently: true})!;
+    if (old && old !== canvas) context.drawImage(old, 0, 0);
+    context.putImageData(image, 0, top);
+    if (this.behind) this.behind.canvas = canvas;
     else {
       const skin = renderer.createBitmapSkin(canvas, 1);
       const drawable = renderer.createDrawable(LAYER);
       renderer.updateDrawableSkinId(drawable, skin);
-      renderer.updateDrawableScale(drawable, [100 * stageWidth / width, 100 * stageWidth / width]);
       this.behind = {canvas, skin, drawable};
     }
-    this.runtime.requestRedraw?.();
+    this.fit();
   }
 
   public clear(): void {
     for (const target of [...this.worn.keys()]) this.undress(target);
     this.clearBehind();
+  }
+
+  /** How many rows of a picture of this width the stage shows. */
+  private rows(width: number): number {
+    const {stageWidth = 480, stageHeight = 360} = this.runtime;
+    return width * stageHeight / stageWidth;
+  }
+
+  /** Row 0 is at the upper edge of the stage, whatever its size. */
+  private fit(): void {
+    if (!this.behind) return;
+    const {canvas, skin, drawable} = this.behind;
+    const renderer = this.needRenderer();
+    const scale = 100 * (this.runtime.stageWidth ?? 480) / canvas.width;
+    renderer.updateBitmapSkin(skin, canvas, 1, [canvas.width / 2, this.rows(canvas.width) / 2]);
+    renderer.updateDrawableScale(drawable, [scale, scale]);
+    this.runtime.requestRedraw?.();
   }
 
   private needRenderer(): Renderer {

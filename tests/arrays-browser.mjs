@@ -143,6 +143,32 @@ describe('array blocks', {concurrency: 4}, () => {
     near(await lab('colours', [0, 165]), [[245, 247, 250]]);
   }));
 
+  test('a picture behind the sprites follows the size of the stage', () => open(async (lab) => {
+    const BACKDROP = [245, 247, 250];
+    const before = await lab('skins');
+    for (const name of ['Photo', 'Negative']) await lab('change', name, 'setVisible', false);
+    // 48 x 40 pixels: on a stage of 480 x 360 the rows 36 to 39 are below the lower edge.
+    const rows = Array.from({length: 40}, (_, y) => Array.from({length: 48}, () => [...y < 3 ? GREEN : y < 36 ? PURPLE : [0, 0, 200], 255]));
+    await lab('run', 'show', {PICTURE: await lab('run', 'fromJson', {NUMBERS: JSON.stringify(rows), TYPE: 'color'}), TOP: 0});
+    near(await lab('colours', [-235, 165], [235, 145], [0, -175]), [GREEN, PURPLE, PURPLE]);
+    // Wider: 640 / 48 units for each row, so row 3 begins 40 units below the top.
+    await lab('resize', 640, 360);
+    near(await lab('colours', [-315, 175], [315, 145], [315, 135], [0, -175]), [GREEN, GREEN, PURPLE, PURPLE]);
+    // Higher: the rows that were below the edge come into view, and nothing is shown below the last.
+    await lab('resize', 480, 480);
+    near(await lab('colours', [-235, 235], [235, 205], [0, -115], [0, -125], [0, -155], [0, -165]), [GREEN, PURPLE, PURPLE, [0, 0, 200], [0, 0, 200], BACKDROP]);
+    // Parts that come after a change join those from before.
+    const part = await lab('run', 'fromJson', {NUMBERS: JSON.stringify(rows.slice(0, 2)), TYPE: 'color'});
+    await lab('run', 'show', {PICTURE: part, TOP: 46});
+    near(await lab('colours', [0, 235], [0, -165], [0, -235]), [GREEN, BACKDROP, GREEN]);
+    await lab('resize', 480, 360);
+    near(await lab('colours', [-235, 165], [235, 145], [0, -175]), [GREEN, PURPLE, PURPLE]);
+    await lab('stop');
+    assert.equal(await lab('skins'), before);
+    await lab('resize', 640, 360);
+    near(await lab('colours', [0, 175]), [BACKDROP]);
+  }));
+
   test('costumes are read in the asked size, and not after a stop', () => open(async (lab, page) => {
     const PICTURE = await lab('run', 'costume', {COSTUME: 'photo', WIDTH: 400});
     assert.deepEqual((await lab('info', PICTURE)).shape, [300, 400, 4]);

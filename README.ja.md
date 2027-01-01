@@ -93,7 +93,7 @@
 | `コスチューム [COSTUME] を幅 [WIDTH] の画像にする` | 読み終わるまで待つ。高さは自動で決まる。1画素は赤、緑、青、不透明度の4つの数 |
 | `画像 [PICTURE] の x [X] y [Y]（0から）の [CHANNEL]` | 左上から数える。0〜255 |
 | `画像 [PICTURE] を見た目にする` | このスプライトやクローンだけが変わる。コスチュームを選ぶか停止すると元に戻る。保存はされない |
-| `画像 [PICTURE] を背景の上に 上から [TOP] 行目に表示` | ステージの幅いっぱいに表示する。画像を分けて表示できる。一番上が0行目 |
+| `画像 [PICTURE] を背景の上に 上から [TOP] 行目に表示` | ステージの幅いっぱいに表示し、ステージの大きさを変えても幅を合わせる。画像を分けて表示できる。一番上が0行目 |
 
 ### エラー
 
@@ -117,7 +117,7 @@ return JSON.stringify(ref);
 
 サンドボックスなしで読み込みます。信頼できる拡張だけを、この方法で読み込んでください。
 
-`https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.0/dist/turbowarp-arrays.js`
+`https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`
 
 確認しているのは Chromium だけです。
 
