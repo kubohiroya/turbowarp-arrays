@@ -39,7 +39,7 @@ There is one table of arrays for each VM, whatever the order in which extensions
 
 ## Requirements and safety
 
-The extension runs without the sandbox, so load it only from a place you trust: `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`. It is tested in Chromium, Firefox and WebKit, the engine of Safari, but not on phones or tablets.
+The extension runs without the sandbox, so load it only from a place you trust: `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.2/dist/turbowarp-arrays.js`. It is tested in Chromium, Firefox and WebKit, the engine of Safari, but not on phones or tablets.
 
 ## Block reference
 
@@ -320,7 +320,7 @@ As wide as the stage, also when its size changes. Parts of a picture can be show
 
 ### `last array error`
 
-Of the last array block that this script ran. Empty if it worked.
+Of the last array block that this script ran. Empty if it worked. In `try` of Named Functions, an array block that fails goes to `if it fails` instead.
 
 | Property | Value |
 |---|---|

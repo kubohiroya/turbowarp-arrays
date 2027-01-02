@@ -1,3 +1,4 @@
+import {catchesErrors} from '@kubohiroya/turbowarp-runtime-adapter/ports';
 import definitions from './block-definitions.json' with {type: 'json'};
 import {extensionConfig} from './config.js';
 import {ArrayError, textOf, whole} from './errors.js';
@@ -255,8 +256,7 @@ export class ArraysExtension implements TurboWarpExtension {
       const picture = await this.needPictures().read(costume, whole(WIDTH, 1, MAX_SIDE, 'The width'));
       return run === this.run ? this.keep(picture, util) : '';
     } catch (error) {
-      this.errors.set(util.thread, textOf(error));
-      return '';
+      return this.failed(util.thread, error, '');
     }
   }
 
@@ -347,8 +347,14 @@ export class ArraysExtension implements TurboWarpExtension {
     try {
       return work();
     } catch (error) {
-      this.errors.set(thread, textOf(error));
-      return otherwise;
+      return this.failed(thread, error, otherwise);
     }
+  }
+
+  /** In the `try` of Named Functions the error goes there, and is not kept here. */
+  private failed<T>(thread: object, error: unknown, otherwise: T): T {
+    if (catchesErrors(this.runtime, thread)) throw error;
+    this.errors.set(thread, textOf(error));
+    return otherwise;
   }
 }

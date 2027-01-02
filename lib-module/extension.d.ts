@@ -62,5 +62,7 @@ export declare class ArraysExtension implements TurboWarpExtension {
     private label;
     private text;
     private attempt;
+    /** In the `try` of Named Functions the error goes there, and is not kept here. */
+    private failed;
 }
 export {};

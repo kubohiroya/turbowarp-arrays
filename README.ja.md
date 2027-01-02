@@ -117,7 +117,7 @@ return JSON.stringify(ref);
 
 サンドボックスなしで読み込みます。信頼できる拡張だけを、この方法で読み込んでください。
 
-`https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.1/dist/turbowarp-arrays.js`
+`https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-arrays@0.1.2/dist/turbowarp-arrays.js`
 
 Chromium、Firefox、WebKit（Safari のエンジン）でテストしています。スマートフォンやタブレットでは確認していません。
 

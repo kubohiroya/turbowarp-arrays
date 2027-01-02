@@ -1,3 +1,4 @@
+import { catchesErrors } from '@kubohiroya/turbowarp-runtime-adapter/ports';
 import definitions from './block-definitions.json' with { type: 'json' };
 import { extensionConfig } from './config.js';
 import { ArrayError, textOf, whole } from './errors.js';
@@ -221,8 +222,7 @@ export class ArraysExtension {
             return run === this.run ? this.keep(picture, util) : '';
         }
         catch (error) {
-            this.errors.set(util.thread, textOf(error));
-            return '';
+            return this.failed(util.thread, error, '');
         }
     }
     pixel({ PICTURE, X, Y, CHANNEL }, util) {
@@ -302,8 +302,14 @@ export class ArraysExtension {
             return work();
         }
         catch (error) {
-            this.errors.set(thread, textOf(error));
-            return otherwise;
+            return this.failed(thread, error, otherwise);
         }
+    }
+    /** In the `try` of Named Functions the error goes there, and is not kept here. */
+    failed(thread, error, otherwise) {
+        if (catchesErrors(this.runtime, thread))
+            throw error;
+        this.errors.set(thread, textOf(error));
+        return otherwise;
     }
 }
