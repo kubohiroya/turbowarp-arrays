@@ -461,7 +461,7 @@
             "blockType": "REPORTER",
             "text": "last array error",
             "ja": "配列データの最後のエラー",
-            "description": "Of the last array block that this script ran. Empty if it worked.",
+            "description": "Of the last array block that this script ran. Empty if it worked. In `try` of Named Functions, an array block that fails goes to `if it fails` instead.",
             "arguments": {}
         }
     ],

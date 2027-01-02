@@ -23,6 +23,8 @@ declare const EditorRuntime: any;
   const lab = {
     async load(bytes: number[], compiled: boolean) {
       await vm.loadProject(new Uint8Array(bytes).buffer);
+      // The VM does not wait for the SVG costumes, which are drawn only once the browser has read them.
+      while (renderer._allSkins.some((skin: any) => skin?._svgImageLoaded === false)) await new Promise((resolve) => setTimeout(resolve, 5));
       vm.setCompilerOptions({enabled: compiled});
     },
     flag: () => { vm.greenFlag(); },

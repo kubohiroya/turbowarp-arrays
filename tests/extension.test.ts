@@ -184,3 +184,15 @@ it('only reports an error without the VM', () => {
   const util = {thread: {}, target: {id: 'cat'}} as never;
   expect([blocks.copy({ARRAY: '{"$array":"a"}'}, util), blocks.lastError({}, util)]).toEqual(['', expect.stringMatching(/^UNAVAILABLE/)]);
 });
+
+it('leaves an error to the try of Named Functions', async () => {
+  const {blocks, util, error, runtime} = project();
+  let inTry = true;
+  Object.assign(runtime, {[Symbol.for('@kubohiroya/turbowarp-named-functions/errors/v1')]: {catches: () => inTry}});
+  expect(() => blocks.fromJson({NUMBERS: 'oops', TYPE: 'f64'}, util)).toThrow(expect.objectContaining({code: 'INVALID_INPUT'}));
+  await expect(blocks.costume({COSTUME: 'none', WIDTH: 1}, util)).rejects.toMatchObject({code: 'NOT_FOUND'});
+  expect(error()).toBe('');
+  inTry = false;
+  expect(blocks.fromJson({NUMBERS: 'oops', TYPE: 'f64'}, util)).toBe('');
+  expect(error()).toContain('INVALID_INPUT');
+});

@@ -19,6 +19,17 @@ var extensionConfig = Object.freeze({
 	docsURI: "https://kubohiroya.github.io/turbowarp-arrays/",
 	blockIconURI: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMwQjdBNzUiLz48ZyBmaWxsPSJ3aGl0ZSI+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIyMCIgeT0iOSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIzMSIgeT0iOSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiNGRkQxNjYiLz48cmVjdCB4PSI5IiB5PSIyMCIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjRkZEMTY2Ii8+PHJlY3QgeD0iMzEiIHk9IjIwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIvPjxyZWN0IHg9IjkiIHk9IjMxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI0ZGRDE2NiIvPjxyZWN0IHg9IjIwIiB5PSIzMSIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjIiLz48cmVjdCB4PSIzMSIgeT0iMzEiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIyIi8+PC9nPjwvc3ZnPgo="
 });
+// node_modules/.pnpm/@kubohiroya+turbowarp-runtime-adapter@0.8.4/node_modules/@kubohiroya/turbowarp-runtime-adapter/dist/ports.js
+var ERRORS_PORT = Symbol.for("@kubohiroya/turbowarp-named-functions/errors/v1");
+/**
+* Whether the `try` block of Named Functions 0.36.0 or later would catch an error of a block that this thread runs now.
+* An extension that keeps its failures for a block such as `last error` throws the error instead, or rejects its
+* promise, when this is true. Ask when the block fails: after a wait, the script can have left the `try`.
+*/
+function catchesErrors(runtime, thread) {
+	const port = runtime && Reflect.get(runtime, ERRORS_PORT);
+	return thread !== void 0 && port?.catches?.(thread) === true;
+}
 var block_definitions_default = {
 	extensionName: "TurboWarp Arrays",
 	blocks: [
@@ -474,7 +485,7 @@ var block_definitions_default = {
 			"blockType": "REPORTER",
 			"text": "last array error",
 			"ja": "配列データの最後のエラー",
-			"description": "Of the last array block that this script ran. Empty if it worked.",
+			"description": "Of the last array block that this script ran. Empty if it worked. In `try` of Named Functions, an array block that fails goes to `if it fails` instead.",
 			"arguments": {}
 		}
 	],
@@ -1423,8 +1434,7 @@ var ArraysExtension = class {
 			const picture = await this.needPictures().read(costume, whole(WIDTH, 1, MAX_SIDE, "The width"));
 			return run === this.run ? this.keep(picture, util) : "";
 		} catch (error) {
-			this.errors.set(util.thread, textOf(error));
-			return "";
+			return this.failed(util.thread, error, "");
 		}
 	}
 	pixel({ PICTURE, X, Y, CHANNEL }, util) {
@@ -1505,9 +1515,14 @@ var ArraysExtension = class {
 		try {
 			return work();
 		} catch (error) {
-			this.errors.set(thread, textOf(error));
-			return otherwise;
+			return this.failed(thread, error, otherwise);
 		}
+	}
+	/** In the `try` of Named Functions the error goes there, and is not kept here. */
+	failed(thread, error, otherwise) {
+		if (catchesErrors(this.runtime, thread)) throw error;
+		this.errors.set(thread, textOf(error));
+		return otherwise;
 	}
 };
 Object.freeze({
