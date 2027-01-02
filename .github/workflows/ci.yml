@@ -37,6 +37,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
-      - run: pnpm run test:browser
+      - if: matrix.browser != 'firefox'
+        run: pnpm run test:browser
         env:
           BROWSER: ${{ matrix.browser }}
+      # Firefox for Linux has no WebGL without a display: a virtual one, drawn by the software renderer of Mesa.
+      - if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+          xvfb-run --auto-servernum --server-args='-screen 0 1280x1024x24' pnpm run test:browser
+        env:
+          BROWSER: firefox
+          VIRTUAL_DISPLAY: '1'

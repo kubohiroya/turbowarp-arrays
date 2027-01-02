@@ -12,7 +12,8 @@ import {build} from 'esbuild';
 import * as playwright from 'playwright';
 import {serveEditorRuntime} from '@kubohiroya/turbowarp-plus-editor-test-runtime';
 
-const {BROWSER = 'chromium', CHROMIUM} = process.env;
+// Firefox for Linux has WebGL only with a display, so the CI gives it a virtual one and sets VIRTUAL_DISPLAY.
+const {BROWSER = 'chromium', CHROMIUM, VIRTUAL_DISPLAY} = process.env;
 const root = new URL('../', import.meta.url);
 const sample = [...await readFile(new URL('samples/photo-negative.sb3', root))];
 let server, browser, dir;
@@ -48,7 +49,10 @@ before(async () => {
   await writeFile(join(dir, 'page.js'), made.outputFiles[0].text);
   server = await serveEditorRuntime({script: join(dir, 'page.js')});
   assert.ok(['chromium', 'firefox', 'webkit'].includes(BROWSER), `There is no browser ${BROWSER}.`);
-  browser = await playwright[BROWSER].launch(BROWSER === 'chromium' ? {executablePath: CHROMIUM} : {});
+  browser = await playwright[BROWSER].launch({
+    headless: !VIRTUAL_DISPLAY,
+    ...(BROWSER === 'chromium' ? {executablePath: CHROMIUM} : {})
+  });
   console.log(BROWSER, browser.version());
 });
 after(async () => {
