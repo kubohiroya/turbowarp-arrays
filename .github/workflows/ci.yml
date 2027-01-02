@@ -20,5 +20,32 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm run test:browser
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - if: matrix.browser != 'firefox'
+        run: pnpm run test:browser
+        env:
+          BROWSER: ${{ matrix.browser }}
+      # Firefox for Linux has no WebGL without a display: a virtual one, drawn by the software renderer of Mesa.
+      - if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+          xvfb-run --auto-servernum --server-args='-screen 0 1280x1024x24' pnpm run test:browser
+        env:
+          BROWSER: firefox
+          VIRTUAL_DISPLAY: '1'
